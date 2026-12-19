@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">Shop<span>Easy</span></a>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+            placeholder="Search products...">
+        <button onclick="loadProducts()">Search</button>
+    </div>
+
+    <nav>
+        <button onclick="showPage('shop')">Home</button>
+        <button onclick="showPage('orders')">My Orders</button>
+        <button onclick="showPage('cart')">
+            Cart (<span id="cartCount">0</span>)
+        </button>
+        <button id="accountBtn" onclick="showAuth()">Login</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- SHOP PAGE -->
+    <section id="shopPage">
+
+        <div class="hero">
+            <div>
+                <p class="tagline">WELCOME TO SHOPEASY</p>
+                <h1>Discover Your<br>
+                    <span>Perfect Shopping</span>
+                </h1>
+                <p>Find amazing products at amazing prices.</p>
+                <button class="primary-btn"
+                    onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+                    Shop Now
+                </button>
+            </div>
+
+            <div class="hero-icon">🛍️</div>
+        </div>
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">OUR COLLECTION</p>
+                <h2>Explore Products</h2>
+            </div>
+
+            <select id="category" onchange="loadProducts()">
+                <option value="All">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home">Home</option>
+                <option value="Beauty">Beauty</option>
+            </select>
+        </div>
+
+        <div id="products" class="product-grid"></div>
+
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cartPage" class="hidden page-section">
+        <h2>My Shopping Cart</h2>
+        <div id="cartItems"></div>
+        <div id="cartSummary"></div>
+    </section>
+
+    <!-- LOGIN / REGISTER PAGE -->
+    <section id="authPage" class="hidden">
+
+        <div class="auth-card">
+            <p class="tagline">WELCOME TO SHOPEASY</p>
+            <h2 id="authTitle">Login</h2>
+
+            <form id="authForm">
+
+                <input type="text" id="authName"
+                    placeholder="Full Name" class="hidden">
+
+                <input type="email" id="authEmail"
+                    placeholder="Email Address" required>
+
+                <input type="password" id="authPassword"
+                    placeholder="Password (minimum 6 characters)"
+                    required minlength="6">
+
+                <button class="primary-btn full-width"
+                    id="authSubmit">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="authSwitch">
+                New user?
+                <a href="#" onclick="toggleAuth();return false">
+                    Create an account
+                </a>
+            </p>
+
+            <p id="authMessage"></p>
+        </div>
+
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="checkoutPage" class="hidden">
+
+        <div class="auth-card">
+            <p class="tagline">ALMOST THERE</p>
+            <h2>Delivery Details</h2>
+
+            <form id="checkoutForm">
+
+                <input type="text" id="address"
+                    placeholder="Full Delivery Address" required>
+
+                <input type="tel" id="phone"
+                    placeholder="Phone Number" required
+                    pattern="[0-9]{10}"
+                    title="Enter a 10-digit phone number">
+
+                <p>Payment Method: Cash on Delivery</p>
+
+                <button class="primary-btn full-width">
+                    Place Order
+                </button>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- ORDERS PAGE -->
+    <section id="ordersPage" class="hidden page-section">
+        <h2>My Orders</h2>
+        <div id="ordersList"></div>
+    </section>
+
+</main>
+
+<footer>
+    <h2>Shop<span>Easy</span></h2>
+    <p>Your favourite destination for online shopping.</p>
+    <p>© 2026 ShopEasy. All Rights Reserved.</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
